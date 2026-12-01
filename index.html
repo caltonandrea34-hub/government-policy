@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GOVERNMENT POLICY</title>
+</head>
+
+<body>
+
+    <h1>GOV'T POLICY</h1>
+
+    <p>This is a simple government policy page.</p>
+
+    <h2>Gender Selection</h2>
+
+    <form>
+        <label>
+            <input type="radio" name="gender" value="Male" required>
+            Male
+        </label>
+
+        <label>
+            <input type="radio" name="gender" value="Female">
+            Female
+        </label>
+
+        <br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <h2>Government Services</h2>
+
+    <table border="1">
+        <tr>
+            <th>Service</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Rate</th>
+            <th>Minimum</th>
+            <th>Maximum</th>
+        </tr>
+
+        <tbody id="serviceTable"></tbody>
+    </table>
+
+    <script>
+        const services = [
+            {
+                service: 1,
+                name: "Followers",
+                type: "Default",
+                category: "First Category",
+                rate: "0.90",
+                min: "50",
+                max: "10000"
+            },
+
+            {
+                service: 2,
+                name: "Comments",
+                type: "Custom Comments",
+                category: "Second Category",
+                rate: "8",
+                min: "10",
+                max: "1500"
+            }
+        ];
+
+        const table = document.getElementById("serviceTable");
+
+        services.forEach(function(item) {
+            table.innerHTML += `
+                <tr>
+                    <td>${item.service}</td>
+                    <td>${item.name}</td>
+                    <td>${item.type}</td>
+                    <td>${item.category}</td>
+                    <td>${item.rate}</td>
+                    <td>${item.min}</td>
+                    <td>${item.max}</td>
+                </tr>
+            `;
+        });
+
+        console.log(services[0].name);
+
+    </script>
+
+</body>
+</html>
